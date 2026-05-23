@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أكاديمية كود | تعلم البرمجة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0f14;
+  --bg2: #13161e;
+  --bg3: #1a1e2a;
+  --card: #1e2330;
+  --card2: #252b3b;
+  --border: #2a3045;
+  --accent: #6c63ff;
+  --accent2: #00d4aa;
+  --accent3: #ff6b6b;
+  --text: #e8eaf0;
+  --text2: #8b93a8;
+  --text3: #5a6278;
+  --green: #00d4aa;
+  --yellow: #ffd166;
+  --red: #ff6b6b;
+  --blue: #4ea8f7;
+}
+.light {
+  --bg: #f0f2f7;
+  --bg2: #e8ebf3;
+  --bg3: #dde0ec;
+  --card: #ffffff;
+  --card2: #f5f7ff;
+  --border: #d0d5e8;
+  --text: #1a1e2a;
+  --text2: #4a5268;
+  --text3: #8b93a8;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; transition:background .3s,color .3s; }
+a { text-decoration:none; color:inherit; }
+button { cursor:pointer; font-family:'Cairo',sans-serif; }
+
+/* PAGES */
+.page { display:none; min-height:100vh; }
+.page.active { display:block; }
+
+/* ===== LOGIN PAGE ===== */
+#loginPage {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: var(--bg);
+  position:relative;
+  overflow:hidden;
+}
+#loginPage::before {
+  content:'';
+  position:absolute;
+  width:600px; height:600px;
+  background: radial-gradient(circle, rgba(108,99,255,0.15) 0%, transparent 70%);
+  top:-100px; right:-100px;
+  pointer-events:none;
+}
+#loginPage::after {
+  content:'';
+  position:absolute;
+  width:400px; height:400px;
+  background: radial-gradient(circle, rgba(0,212,170,0.1) 0%, transparent 70%);
+  bottom:-50px; left:-50px;
+  pointer-events:none;
+}
+.login-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 48px 40px;
+  width: 420px;
+  max-width: 95vw;
+  position: relative;
+  z-index:1;
+}
+.login-logo {
+  text-align:center;
+  margin-bottom:32px;
+}
+.login-logo .icon {
+  width:64px; height:64px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-radius:16px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:28px;
+  margin-bottom:16px;
+}
+.login-logo h1 { font-size:24px; font-weight:700; }
+.login-logo p { color:var(--text2); font-size:14px; margin-top:4px; }
+.login-box label { display:block; font-size:14px; color:var(--text2); margin-bottom:8px; font-weight:500; }
+.login-box input {
+  width:100%;
+  padding:14px 16px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius:12px;
+  color: var(--text);
+  font-size:16px;
+  font-family:'Cairo',sans-serif;
+  outline:none;
+  transition: border .2s;
+  text-align:right;
+}
+.login-box input:focus { border-color: var(--accent); }
+.btn-primary {
+  width:100%;
+  padding:14px;
+  background: linear-gradient(135deg, var(--accent), #8b84ff);
+  border:none;
+  border-radius:12px;
+  color:#fff;
+  font-size:16px;
+  font-weight:700;
+  margin-top:20px;
+  transition: transform .15s, opacity .15s;
+}
+.btn-primary:hover { transform:translateY(-1px); opacity:.95; }
+.login-note { text-align:center; margin-top:16px; font-size:13px; color:var(--text3); }
+.students-list { margin-top:20px; }
+.students-list p { font-size:13px; color:var(--text2); margin-bottom:10px; }
+.student-chips { display:flex; flex-wrap:wrap; gap:8px; }
+.chip {
+  padding:6px 14px;
+  background:var(--bg3);
+  border:1px solid var(--border);
+  border-radius:20px;
+  font-size:13px;
+  cursor:pointer;
+  transition:.15s;
+}
+.chip:hover { border-color:var(--accent); color:var(--accent); }
+
+/* ===== NAVBAR ===== */
+nav {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  height:60px;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+.nav-logo { font-size:18px; font-weight:800; display:flex; align-items:center; gap:8px; }
+.nav-logo span { background:linear-gradient(135deg,var(--accent),var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.nav-links { display:flex; gap:4px; }
+.nav-btn {
+  padding:8px 16px;
+  border-radius:10px;
+  font-size:14px;
+  font-weight:500;
+  border:none;
+  background:transparent;
+  color:var(--text2);
+  transition:.15s;
+}
+.nav-btn:hover, .nav-btn.active { background:var(--bg3); color:var(--text); }
+.nav-right { display:flex; align-items:center; gap:10px; }
+.theme-btn {
+  width:36px; height:36px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:var(--bg3);
+  color:var(--text);
+  font-size:16px;
+  display:flex; align-items:center; justify-content:center;
+}
+.user-chip {
+  display:flex; align-items:center; gap:8px;
+  background:var(--bg3);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:6px 12px;
+  font-size:13px;
+  font-weight:600;
+}
+.user-avatar {
+  width:24px; height:24px;
+  border-radius:6px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:flex; align-items:center; justify-content:center;
+  font-size:11px;
+  color:#fff;
+  font-weight:700;
+}
+.logout-btn {
+  padding:7px 14px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:transparent;
+  color:var(--text3);
+  font-size:13px;
+  transition:.15s;
+}
+.logout-btn:hover { color:var(--red); border-color:var(--red); }
+
+/* ===== MAIN CONTENT ===== */
+.main { max-width:1200px; margin:0 auto; padding:32px 24px; }
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, var(--card) 0%, var(--card2) 100%);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:40px;
+  margin-bottom:32px;
+  position:relative;
+  overflow:hidden;
+}
+.hero::after {
+  content:'< / >';
+  position:absolute;
+  left:32px;
+  top:50%;
+  transform:translateY(-50%);
+  font-family:'Fira Code',monospace;
+  font-size:80px;
+  color:var(--accent);
+  opacity:.07;
+  pointer-events:none;
+}
+.hero h2 { font-size:28px; font-weight:800; margin-bottom:8px; }
+.hero h2 span { color:var(--accent); }
+.hero p { color:var(--text2); font-size:15px; max-width:500px; }
+.hero-stats { display:flex; gap:24px; margin-top:24px; flex-wrap:wrap; }
+.stat { text-align:center; }
+.stat .num { font-size:24px; font-weight:800; color:var(--accent); }
+.stat .lbl { font-size:12px; color:var(--text3); margin-top:2px; }
+
+/* SECTION HEADERS */
+.section-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; }
+.section-head h3 { font-size:18px; font-weight:700; }
+.section-head h3 span { color:var(--accent); }
+.section-head p { font-size:13px; color:var(--text2); }
+.search-bar {
+  display:flex;
+  gap:10px;
+  margin-bottom:20px;
+}
+.search-bar input {
+  flex:1;
+  padding:10px 16px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  color:var(--text);
+  font-family:'Cairo',sans-serif;
+  font-size:14px;
+  outline:none;
+  text-align:right;
+}
+.search-bar input:focus { border-color:var(--accent); }
+.filter-btn {
+  padding:10px 16px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  color:var(--text2);
+  font-size:13px;
+  transition:.15s;
+}
+.filter-btn.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+
+/* COURSE CARDS */
+.courses-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:20px; }
+.course-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:24px;
+  transition:.2s;
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+}
+.course-card:hover { border-color:var(--accent); transform:translateY(-2px); }
+.course-card::before {
+  content:'';
+  position:absolute;
+  top:0; right:0;
+  width:80px; height:80px;
+  background:var(--accent-color, var(--accent));
+  opacity:.06;
+  border-radius:0 16px 0 80px;
+}
+.course-cat {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 12px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:600;
+  margin-bottom:14px;
+}
+.course-card h4 { font-size:18px; font-weight:700; margin-bottom:6px; }
+.course-card p { font-size:13px; color:var(--text2); line-height:1.6; margin-bottom:16px; }
+.course-meta { display:flex; gap:12px; flex-wrap:wrap; }
+.meta-badge {
+  display:flex; align-items:center; gap:4px;
+  font-size:12px; color:var(--text3);
+}
+.course-actions { display:flex; gap:8px; margin-top:16px; }
+.btn-watch {
+  flex:1;
+  padding:10px;
+  background:var(--accent);
+  color:#fff;
+  border:none;
+  border-radius:10px;
+  font-size:13px;
+  font-weight:600;
+  transition:.15s;
+}
+.btn-watch:hover { opacity:.9; }
+.btn-work {
+  padding:10px 14px;
+  background:var(--bg3);
+  border:1px solid var(--border);
+  border-radius:10px;
+  font-size:13px;
+  color:var(--text2);
+  transition:.15s;
+}
+.btn-work:hover { border-color:var(--accent2); color:var(--accent2); }
+.progress-bar { height:4px; background:var(--border); border-radius:2px; margin-top:16px; }
+.progress-fill { height:100%; border-radius:2px; background:linear-gradient(90deg,var(--accent),var(--accent2)); transition:.3s; }
+
+/* ROAD MAP hint */
+.roadmap-hint {
+  background: var(--card);
+  border:1px solid var(--border);
+  border-right:4px solid var(--accent2);
+  border-radius:12px;
+  padding:20px 24px;
+  margin-bottom:24px;
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+.roadmap-hint .hint-icon { font-size:28px; }
+.roadmap-hint h4 { font-size:15px; font-weight:700; margin-bottom:4px; }
+.roadmap-hint p { font-size:13px; color:var(--text2); }
+
+/* CODE EDITOR */
+.editor-wrap {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  overflow:hidden;
+}
+.editor-topbar {
+  background:var(--bg2);
+  border-bottom:1px solid var(--border);
+  padding:12px 16px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.dots { display:flex; gap:6px; }
+.dot { width:12px; height:12px; border-radius:50%; }
+.dot-r { background:#ff6b6b; }
+.dot-y { background:#ffd166; }
+.dot-g { background:#00d4aa; }
+.lang-select {
+  padding:6px 12px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:8px;
+  color:var(--text);
+  font-family:'Cairo',sans-serif;
+  font-size:13px;
+  outline:none;
+  cursor:pointer;
+}
+.editor-area {
+  display:flex;
+  min-height:300px;
+}
+.line-nums {
+  padding:16px 12px;
+  background:var(--bg2);
+  border-left:1px solid var(--border);
+  color:var(--text3);
+  font-family:'Fira Code',monospace;
+  font-size:14px;
+  line-height:1.7;
+  user-select:none;
+  min-width:48px;
+  text-align:center;
+}
+.code-input {
+  flex:1;
+  padding:16px;
+  background:transparent;
+  border:none;
+  outline:none;
+  color:var(--text);
+  font-family:'Fira Code',monospace;
+  font-size:14px;
+  line-height:1.7;
+  resize:none;
+  width:100%;
+  tab-size:2;
+  direction:ltr;
+  text-align:left;
+}
+.editor-output {
+  border-top:1px solid var(--border);
+  padding:16px;
+  background:var(--bg);
+  font-family:'Fira Code',monospace;
+  font-size:13px;
+  direction:ltr;
+  min-height:80px;
+}
+.output-label { font-size:12px; color:var(--text3); margin-bottom:8px; font-family:'Cairo',sans-serif; }
+.run-btn {
+  padding:8px 20px;
+  background:var(--green);
+  color:#000;
+  border:none;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin-right:auto;
+}
+.run-btn:hover { opacity:.9; }
+.clear-btn {
+  padding:8px 14px;
+  background:var(--bg3);
+  border:1px solid var(--border);
+  border-radius:8px;
+  font-size:13px;
+  color:var(--text2);
+}
+
+/* TASKS */
+.tasks-list { display:flex; flex-direction:column; gap:12px; }
+.task-item {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px 20px;
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+.task-check {
+  width:22px; height:22px;
+  border-radius:6px;
+  border:2px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer;
+  flex-shrink:0;
+  font-size:13px;
+  transition:.15s;
+}
+.task-check.done { background:var(--green); border-color:var(--green); color:#000; }
+.task-info { flex:1; }
+.task-info h4 { font-size:14px; font-weight:600; margin-bottom:2px; }
+.task-info p { font-size:12px; color:var(--text3); }
+.task-cam {
+  padding:6px 12px;
+  background:var(--bg3);
+  border:1px solid var(--border);
+  border-radius:8px;
+  font-size:12px;
+  color:var(--text2);
+  transition:.15s;
+}
+.task-cam:hover { border-color:var(--accent); color:var(--accent); }
+
+/* PROJECTS */
+.projects-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+.project-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:20px;
+  transition:.2s;
+}
+.project-card:hover { border-color:var(--accent2); }
+.project-icon {
+  width:48px; height:48px;
+  border-radius:12px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px;
+  margin-bottom:14px;
+}
+.project-card h4 { font-size:15px; font-weight:700; margin-bottom:6px; }
+.project-card p { font-size:13px; color:var(--text2); line-height:1.6; }
+.project-tags { display:flex; gap:6px; flex-wrap:wrap; margin-top:12px; }
+.tag {
+  padding:3px 10px;
+  background:var(--bg3);
+  border-radius:20px;
+  font-size:11px;
+  color:var(--text3);
+}
+
+/* ADMIN PANEL */
+.admin-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; margin-bottom:24px; }
+.admin-stat {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:20px;
+}
+.admin-stat .as-num { font-size:28px; font-weight:800; }
+.admin-stat .as-lbl { font-size:13px; color:var(--text3); margin-top:4px; }
+.students-table {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  overflow:hidden;
+}
+.table-head {
+  background:var(--bg2);
+  padding:14px 20px;
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr 1fr 80px;
+  gap:12px;
+  font-size:13px;
+  font-weight:600;
+  color:var(--text2);
+  border-bottom:1px solid var(--border);
+}
+.table-row {
+  padding:14px 20px;
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr 1fr 80px;
+  gap:12px;
+  font-size:13px;
+  border-bottom:1px solid var(--border);
+  align-items:center;
+  transition:.15s;
+}
+.table-row:hover { background:var(--bg2); }
+.table-row:last-child { border-bottom:none; }
+.status-dot {
+  width:8px; height:8px;
+  border-radius:50%;
+  display:inline-block;
+  margin-left:6px;
+}
+.status-on { background:var(--green); }
+.status-off { background:var(--text3); }
+
+/* PDF BTN */
+.pdf-btn {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 20px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  font-size:14px;
+  color:var(--text);
+  transition:.15s;
+}
+.pdf-btn:hover { border-color:var(--accent); color:var(--accent); }
+
+/* MODAL */
+.modal-bg {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.7);
+  z-index:1000;
+  align-items:center;
+  justify-content:center;
+}
+.modal-bg.open { display:flex; }
+.modal {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:32px;
+  width:500px;
+  max-width:95vw;
+  max-height:85vh;
+  overflow-y:auto;
+}
+.modal h3 { font-size:20px; font-weight:700; margin-bottom:8px; }
+.modal p { font-size:14px; color:var(--text2); margin-bottom:20px; }
+.modal-close {
+  float:left;
+  background:var(--bg3);
+  border:1px solid var(--border);
+  border-radius:8px;
+  width:32px; height:32px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:18px;
+  color:var(--text2);
+  margin-bottom:16px;
+}
+.modal-close:hover { color:var(--red); border-color:var(--red); }
+.yt-embed { width:100%; aspect-ratio:16/9; border-radius:12px; border:none; margin-bottom:16px; }
+.task-modal-list { display:flex; flex-direction:column; gap:10px; }
+.task-modal-item {
+  background:var(--bg3);
+  border-radius:10px;
+  padding:14px 16px;
+}
+.task-modal-item h4 { font-size:14px; font-weight:600; margin-bottom:4px; }
+.task-modal-item p { font-size:12px; color:var(--text3); }
+
+/* TABS */
+.tabs { display:flex; gap:6px; margin-bottom:24px; border-bottom:1px solid var(--border); padding-bottom:0; }
+.tab {
+  padding:10px 18px;
+  border-radius:10px 10px 0 0;
+  border:none;
+  background:transparent;
+  color:var(--text2);
+  font-size:14px;
+  font-weight:500;
+  border-bottom:2px solid transparent;
+  transition:.15s;
+  margin-bottom:-1px;
+}
+.tab.active { color:var(--accent); border-bottom-color:var(--accent); }
+
+/* CONTACT */
+.contact-box {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:28px;
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+.contact-box .c-icon { font-size:36px; }
+.contact-box h4 { font-size:16px; font-weight:700; margin-bottom:4px; }
+.contact-box p { font-size:13px; color:var(--text2); }
+.wa-btn {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 20px;
+  background:#25d366;
+  color:#fff;
+  border:none;
+  border-radius:10px;
+  font-size:14px;
+  font-weight:700;
+  margin-top:12px;
+}
+.wa-btn:hover { opacity:.9; }
+
+/* NOTIFICATIONS */
+.notif {
+  position:fixed;
+  bottom:24px;
+  left:24px;
+  background:var(--accent);
+  color:#fff;
+  padding:12px 20px;
+  border-radius:12px;
+  font-size:14px;
+  font-weight:600;
+  z-index:9999;
+  transform:translateY(100px);
+  transition:.3s;
+  box-shadow:0 8px 24px rgba(108,99,255,.4);
+}
+.notif.show { transform:translateY(0); }
+
+/* CATEGORY COLORS */
+.cat-web { background:rgba(108,99,255,.15); color:#9d96ff; }
+.cat-game { background:rgba(255,107,107,.15); color:#ff8f8f; }
+.cat-ai { background:rgba(0,212,170,.15); color:#00d4aa; }
+.cat-sec { background:rgba(255,209,102,.15); color:#ffd166; }
+.cat-mobile { background:rgba(78,168,247,.15); color:#4ea8f7; }
+
+/* SYNTAX HIGHLIGHT COLORS */
+.kw { color:#c792ea; }
+.str { color:#c3e88d; }
+.num { color:#f78c6c; }
+.cmt { color:#546e7a; font-style:italic; }
+.fn { color:#82aaff; }
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .main{padding:16px;}
+  .hero{padding:24px;}
+  .hero h2{font-size:20px;}
+  .courses-grid{grid-template-columns:1fr;}
+  .table-head,.table-row{grid-template-columns:1fr 1fr 60px;font-size:12px;}
+  .table-head :nth-child(3),.table-head :nth-child(4),
+  .table-row :nth-child(3),.table-row :nth-child(4){display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- NOTIFICATION -->
+<div class="notif" id="notif"></div>
+
+<!-- ========== LOGIN PAGE ========== -->
+<div class="page active" id="loginPage">
+  <div class="login-box">
+    <div class="login-logo">
+      <div class="icon">💻</div>
+      <h1>أكاديمية كود</h1>
+      <p>تعلم البرمجة خطوة بخطوة</p>
+    </div>
+    <label>اكتب اسمك كاملاً</label>
+    <input type="text" id="nameInput" placeholder="مثال: أحمد محمد" />
+    <button class="btn-primary" onclick="doLogin()">دخول 🚀</button>
+    <p class="login-note">لا يلزم إيميل ولا كلمة سر</p>
+    <div class="students-list">
+      <p>أو اختر اسمك من القائمة:</p>
+      <div class="student-chips" id="studentChips"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MAIN APP ========== -->
+<div class="page" id="appPage">
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-logo">💻 <span>أكاديمية كود</span></div>
+    <div class="nav-links">
+      <button class="nav-btn active" onclick="showTab('home',this)">🏠 الرئيسية</button>
+      <button class="nav-btn" onclick="showTab('courses',this)">📚 الكورسات</button>
+      <button class="nav-btn" onclick="showTab('editor',this)">⌨️ المحرر</button>
+      <button class="nav-btn" onclick="showTab('tasks',this)">✅ التاسكات</button>
+      <button class="nav-btn" onclick="showTab('projects',this)">🚀 المشاريع</button>
+      <button class="nav-btn" onclick="showTab('contact',this)">📞 تواصل</button>
+    </div>
+    <div class="nav-right">
+      <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
+      <div class="user-chip">
+        <div class="user-avatar" id="userAv">ط</div>
+        <span id="userNameNav">طالب</span>
+      </div>
+      <button class="logout-btn" onclick="doLogout()">خروج</button>
+    </div>
+  </nav>
+
+  <!-- HOME -->
+  <div id="tab-home" class="main">
+    <div class="hero">
+      <h2>أهلاً، <span id="heroName">طالب</span> 👋</h2>
+      <p>ابدأ رحلتك في البرمجة. اختر الكورس المناسب وابدأ التعلم خطوة بخطوة.</p>
+      <div class="hero-stats">
+        <div class="stat"><div class="num">10</div><div class="lbl">كورس متاح</div></div>
+        <div class="stat"><div class="num">4-5</div><div class="lbl">شهور للإتقان</div></div>
+        <div class="stat"><div class="num">∞</div><div class="lbl">فرص عمل</div></div>
+      </div>
+    </div>
+
+    <div class="roadmap-hint">
+      <div class="hint-icon">🗺️</div>
+      <div>
+        <h4>مش عارف تبدأ منين؟</h4>
+        <p>لو بتبدأ من الصفر، ابدأ بـ <strong>HTML</strong> ثم <strong>CSS</strong> ثم <strong>JavaScript</strong>. اسمع 2-3 حلقات يومياً وهتخلص الكورس في 4 شهور.</p>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h3>الكورسات <span>الأساسية</span></h3>
+      <button class="pdf-btn" onclick="downloadGuide()">📄 دليل الموقع PDF</button>
+    </div>
+
+    <div class="courses-grid" id="homeCoursesGrid"></div>
+  </div>
+
+  <!-- COURSES -->
+  <div id="tab-courses" class="main" style="display:none;">
+    <div class="section-head">
+      <h3>كل <span>الكورسات</span></h3>
+    </div>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="🔍 ابحث عن كورس..." oninput="filterCourses()" />
+      <button class="filter-btn on" onclick="setFilter('all',this)">الكل</button>
+      <button class="filter-btn" onclick="setFilter('web',this)">🌐 ويب</button>
+      <button class="filter-btn" onclick="setFilter('game',this)">🎮 قيم</button>
+      <button class="filter-btn" onclick="setFilter('ai',this)">🤖 AI</button>
+      <button class="filter-btn" onclick="setFilter('sec',this)">🛡️ أمن</button>
+      <button class="filter-btn" onclick="setFilter('mobile',this)">📱 موبايل</button>
+    </div>
+    <div class="courses-grid" id="allCoursesGrid"></div>
+  </div>
+
+  <!-- EDITOR -->
+  <div id="tab-editor" class="main" style="display:none;">
+    <div class="section-head">
+      <h3>⌨️ محرر <span>الكود</span></h3>
+    </div>
+    <div class="editor-wrap">
+      <div class="editor-topbar">
+        <div class="dots">
+          <div class="dot dot-r"></div>
+          <div class="dot dot-y"></div>
+          <div class="dot dot-g"></div>
+        </div>
+        <select class="lang-select" id="langSelect" onchange="changeLang()">
+          <option value="html">HTML</option>
+          <option value="css">CSS</option>
+          <option value="js">JavaScript</option>
+          <option value="python">Python</option>
+        </select>
+        <button class="run-btn" onclick="runCode()">▶ تشغيل</button>
+        <button class="clear-btn" onclick="clearCode()">مسح</button>
+      </div>
+      <div class="editor-area">
+        <div class="line-nums" id="lineNums">1</div>
+        <textarea class="code-input" id="codeInput" spellcheck="false" oninput="updateLines()" onkeydown="handleTab(event)"><!-- مرحباً! اكتب كودك هنا -->
+<h1>أهلاً بالعالم!</h1>
+<p>هذا أول كود HTML</p></textarea>
+      </div>
+      <div class="editor-output">
+        <div class="output-label">📤 النتيجة:</div>
+        <div id="outputArea" style="color:var(--green);"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TASKS -->
+  <div id="tab-tasks" class="main" style="display:none;">
+    <div class="section-head">
+      <h3>✅ <span>التاسكات</span></h3>
+      <p>بعد كل حلقة، اعمل التاسك وصور نفسك وانت بتعمله</p>
+    </div>
+    <div class="tasks-list" id="tasksList"></div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div id="tab-projects" class="main" style="display:none;">
+    <div class="section-head">
+      <h3>🚀 <span>مشاريع</span> جاهزة</h3>
+      <p>مشاريع حقيقية تقدر تضيفها في Portfolio بتاعك</p>
+    </div>
+    <div class="projects-grid" id="projectsGrid"></div>
+  </div>
+
+  <!-- CONTACT -->
+  <div id="tab-contact" class="main" style="display:none;">
+    <div class="section-head">
+      <h3>📞 <span>تواصل</span> معنا</h3>
+    </div>
+    <div class="contact-box">
+      <div class="c-icon">💬</div>
+      <div>
+        <h4>تواصل مع المدرب مباشرة</h4>
+        <p>عندك سؤال أو محتاج مساعدة؟ ابعت على واتساب</p>
+        <a href="https://wa.me/201129642788" target="_blank">
+          <button class="wa-btn">📱 واتساب: 01129642788</button>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL (hidden, only for ممتاز نصار) -->
+  <div id="adminBtn" style="display:none; position:fixed; bottom:24px; right:24px; z-index:500;">
+    <button onclick="openAdmin()" style="padding:12px 20px; background:var(--accent); color:#fff; border:none; border-radius:12px; font-size:14px; font-weight:700; box-shadow:0 4px 20px rgba(108,99,255,.4);">
+      👁️ لوحة المراقبة
+    </button>
+  </div>
+
+</div>
+
+<!-- ========== COURSE MODAL ========== -->
+<div class="modal-bg" id="courseModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('courseModal')">✕</button>
+    <h3 id="modalTitle">اسم الكورس</h3>
+    <p id="modalDesc">وصف الكورس</p>
+    <iframe class="yt-embed" id="modalVideo" src="" allowfullscreen></iframe>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;">
+      <a id="modalLearnLink" href="#" target="_blank"><button class="btn-watch" style="flex:none;padding:10px 20px;">▶ شاهد الكورس كاملاً</button></a>
+      <a id="modalWorkLink" href="#" target="_blank"><button class="btn-work">💼 فرص العمل</button></a>
+    </div>
+    <h4 style="font-size:15px;margin-bottom:12px;">📋 تاسكات الكورس</h4>
+    <div class="task-modal-list" id="modalTasks"></div>
+  </div>
+</div>
+
+<!-- ADMIN MODAL -->
+<div class="modal-bg" id="adminModal">
+  <div class="modal" style="width:700px;max-width:95vw;">
+    <button class="modal-close" onclick="closeModal('adminModal')">✕</button>
+    <h3>👁️ لوحة المراقبة - ممتاز نصار</h3>
+    <p>راقب كل الطلاب وشاهد تقدمهم</p>
+    <div class="admin-grid" id="adminStats"></div>
+    <div class="students-table">
+      <div class="table-head">
+        <span>الاسم</span>
+        <span>آخر دخول</span>
+        <span>الكورس</span>
+        <span>التاسكات</span>
+        <span>الحالة</span>
+      </div>
+      <div id="adminRows"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== DATA =====
+const STUDENTS = [
+  'مريم ضياء الدين صلاح','عبدالله ضياء الدين صلاح','فرحه احمد رمضان',
+  'محمد احمد رمضان','احمد عصام','كاراس بيشوى سامي','معاذ الحسيني عماد الدين',
+  'مصطفى عذت زيدان','عمر محمد فرغلي','كاراس عادل','محمد عبد الرحمن محمد',
+  'منذر اشاذلي','توني نادر','عمر طلعت حمزة','عبدالرحمن محمد',
+  'جوزيف سامح','شنودة هاني بباوي انو','يوسف روماني'
+];
+
+const COURSES = [
+  {
+    id:'html', name:'HTML', cat:'web', emoji:'🌐',
+    desc:'أساس البرمجة للويب. تعلم كيف تبني صفحات ويب من الصفر.',
+    episodes:50, months:'شهر واحد',
+    learnUrl:'https://www.youtube.com/playlist?list=PLDoPjvoNmBAw_t_XWUFbBX-c9MafPk9ji',
+    workUrl:'https://www.youtube.com/results?search_query=ازاي+ابدأ+شغل+برمجة+فريلانس+بالعربي',
+    videoId:'PLDoPjvoNmBAw_t_XWUFbBX-c9MafPk9ji',
+    tasks:['اعمل صفحة تعريفية عن نفسك','صمم قائمة طعام بـ HTML','اعمل جدول دراسي','صمم فورم تسجيل'],
+    suitable:'مناسب للمبتدئين تماماً'
+  },
+  {
+    id:'css', name:'CSS', cat:'web', emoji:'🎨',
+    desc:'اجعل صفحاتك جميلة ومتجاوبة مع كل الأجهزة.',
+    episodes:60, months:'شهر ونص',
+    learnUrl:'https://www.youtube.com/playlist?list=PLDoPjvoNmBAyEyQaHOHO1HJtmSgGt07VC',
+    workUrl:'https://www.youtube.com/results?search_query=front+end+developer+career+arabic',
+    videoId:'PLDoPjvoNmBAyEyQaHOHO1HJtmSgGt07VC',
+    tasks:['صمم navbar جميل','اعمل بطاقة شخصية بـ CSS','صمم صفحة هبوط كاملة','اعمل أنيميشن بـ CSS'],
+    suitable:'بعد HTML مباشرةً'
+  },
+  {
+    id:'js', name:'JavaScript', cat:'web', emoji:'⚡',
+    desc:'اجعل صفحاتك تفاعلية وحية بأقوى لغة ويب.',
+    episodes:100, months:'شهرين',
+    learnUrl:'https://www.youtube.com/playlist?list=PLDoPjvoNmBAx3siU1b04xY24ZlstofO9M',
+    workUrl:'https://www.youtube.com/results?search_query=javascript+freelance+arabic',
+    videoId:'PLDoPjvoNmBAx3siU1b04xY24ZlstofO9M',
+    tasks:['اعمل calculator','صمم todo list','اعمل quiz app','صمم weather app بـ API'],
+    suitable:'بعد CSS'
+  },
+  {
+    id:'react', name:'React', cat:'web', emoji:'⚛️',
+    desc:'المكتبة الأشهر لبناء تطبيقات ويب احترافية.',
+    episodes:80, months:'شهرين',
+    learnUrl:'https://www.youtube.com/results?search_query=react+course+arabic+elzero',
+    workUrl:'https://www.youtube.com/results?search_query=react+developer+arabic',
+    videoId:'',
+    tasks:['اعمل todo app بـ React','صمم portfolio بـ React','اعمل e-commerce بـ React'],
+    suitable:'بعد JavaScript'
+  },
+  {
+    id:'python', name:'Python', cat:'ai', emoji:'🐍',
+    desc:'أسهل لغة وأقوى لغة للـ AI وتحليل البيانات.',
+    episodes:120, months:'شهرين',
+    learnUrl:'https://www.youtube.com/playlist?list=PLuXY3ddo_8nzrO74UeZQVZOb5-wIS6krJ',
+    workUrl:'https://www.youtube.com/results?search_query=python+developer+arabic',
+    videoId:'PLuXY3ddo_8nzrO74UeZQVZOb5-wIS6krJ',
+    tasks:['اكتب برنامج آلة حاسبة','اعمل برنامج كشف كلمات','صمم لعبة بسيطة بـ Python','ابني bot تيليجرام'],
+    suitable:'مناسب للمبتدئين'
+  },
+  {
+    id:'ai', name:'Artificial Intelligence', cat:'ai', emoji:'🤖',
+    desc:'تعلم كيف تبني نماذج ذكاء اصطناعي حقيقية.',
+    episodes:60, months:'شهرين',
+    learnUrl:'https://www.youtube.com/results?search_query=ai+course+arabic+full',
+    workUrl:'https://www.youtube.com/results?search_query=earn+money+with+ai+arabic',
+    videoId:'',
+    tasks:['تدريب نموذج تصنيف بسيط','اعمل chatbot','ابني image classifier'],
+    suitable:'بعد Python'
+  },
+  {
+    id:'unity', name:'Unity', cat:'game', emoji:'🎮',
+    desc:'ابني ألعابك الخاصة بأشهر محرك ألعاب في العالم.',
+    episodes:80, months:'شهرين',
+    learnUrl:'https://www.youtube.com/results?search_query=unity+arabic+course+full+2024',
+    workUrl:'https://www.youtube.com/results?search_query=game+developer+salary+arabic',
+    videoId:'',
+    tasks:['اعمل لعبة Pong','صمم لعبة Endless Runner','ابني لعبة Platformer'],
+    suitable:'مناسب للمبتدئين في الجيم'
+  },
+  {
+    id:'flutter', name:'Flutter', cat:'mobile', emoji:'📱',
+    desc:'ابني تطبيقات iOS و Android بكود واحد.',
+    episodes:70, months:'شهرين',
+    learnUrl:'https://www.youtube.com/results?search_query=flutter+arabic+course+2024',
+    workUrl:'https://www.youtube.com/results?search_query=flutter+freelance+arabic',
+    videoId:'',
+    tasks:['اعمل تطبيق todo','صمم تطبيق طقس','ابني تطبيق calculator'],
+    suitable:'بعد تعلم أساسيات البرمجة'
+  },
+  {
+    id:'cyber', name:'Cyber Security', cat:'sec', emoji:'🛡️',
+    desc:'حمي الأنظمة واكشف الثغرات بشكل احترافي.',
+    episodes:60, months:'شهرين',
+    learnUrl:'https://www.youtube.com/results?search_query=cyber+security+arabic+course+2024',
+    workUrl:'https://www.youtube.com/results?search_query=cyber+security+career+arabic',
+    videoId:'',
+    tasks:['تعلم أساسيات الشبكات','جرب Kali Linux','اعمل penetration test على شبكة تجريبية'],
+    suitable:'بعد معرفة أساسيات الكمبيوتر'
+  },
+  {
+    id:'android', name:'Android Studio', cat:'mobile', emoji:'🤖',
+    desc:'ابني تطبيقات Android احترافية بـ Kotlin.',
+    episodes:70, months:'شهرين',
+    learnUrl:'https://www.youtube.com/results?search_query=android+studio+arabic+course+kotlin',
+    workUrl:'https://www.youtube.com/results?search_query=android+developer+career+arabic',
+    videoId:'',
+    tasks:['اعمل تطبيق Hello World','صمم تطبيق Notes','ابني تطبيق مع قاعدة بيانات'],
+    suitable:'بعد تعلم أساسيات البرمجة'
+  }
+];
+
+const PROJECTS = [
+  {icon:'🌐',name:'Portfolio شخصي',desc:'موقع يعرض شغلك ومشاريعك للعملاء',tags:['HTML','CSS','JS'],color:'#6c63ff'},
+  {icon:'🛒',name:'متجر إلكتروني',desc:'متجر كامل بعربية وسلة تسوق',tags:['React','CSS'],color:'#00d4aa'},
+  {icon:'🎮',name:'لعبة Platformer',desc:'لعبة 2D كاملة بـ Unity',tags:['Unity','C#'],color:'#ff6b6b'},
+  {icon:'🤖',name:'Chatbot ذكي',desc:'بوت يرد على الأسئلة بالذكاء الاصطناعي',tags:['Python','AI'],color:'#ffd166'},
+  {icon:'📱',name:'تطبيق صحة',desc:'تطبيق موبايل لتتبع النشاط اليومي',tags:['Flutter','Dart'],color:'#4ea8f7'},
+  {icon:'🛡️',name:'أداة فحص أمني',desc:'أداة فحص ثغرات الشبكة',tags:['Python','Security'],color:'#ff8f8f'}
+];
+
+const TASKS_DATA = [
+  {course:'HTML',ep:'1-5',title:'صفحة تعريفية بـ HTML',desc:'اعمل صفحة HTML فيها اسمك وصورتك وبياناتك'},
+  {course:'HTML',ep:'6-15',title:'قائمة طعام',desc:'صمم منيو مطعم بالـ HTML فقط'},
+  {course:'CSS',ep:'1-10',title:'صمم الصفحة',desc:'خلي الصفحة التعريفية أجمل بـ CSS'},
+  {course:'JS',ep:'1-15',title:'آلة حاسبة',desc:'اعمل calculator شغال بالكامل بـ JavaScript'},
+  {course:'Python',ep:'1-20',title:'برنامج Python بسيط',desc:'اعمل برنامج يسألك عن اسمك ويرحب بيك'},
+  {course:'Unity',ep:'1-10',title:'اول مشهد',desc:'اعمل مشهد فيه كيوب بيتحرك في Unity'},
+];
+
+// ===== STATE =====
+let currentUser = null;
+let currentFilter = 'all';
+let isDark = true;
+
+// STORAGE (in memory + localStorage simulation)
+function getStorage() {
+  try { return JSON.parse(localStorage.getItem('acadData') || '{}'); } catch(e){ return {}; }
+}
+function setStorage(data) {
+  try { localStorage.setItem('acadData', JSON.stringify(data)); } catch(e){}
+}
+function getUserData(name) {
+  const d = getStorage();
+  if (!d[name]) d[name] = {name, lastLogin: new Date().toLocaleString('ar-EG'), course:'', tasks:{}, videos:{}};
+  return d[name];
+}
+function saveUserData(name, data) {
+  const d = getStorage();
+  d[name] = data;
+  setStorage(d);
+}
+
+// ===== INIT =====
+window.onload = function() {
+  // Build student chips
+  const chips = document.getElementById('studentChips');
+  STUDENTS.forEach(s => {
+    const c = document.createElement('div');
+    c.className = 'chip';
+    c.textContent = s;
+    c.onclick = () => { document.getElementById('nameInput').value = s; };
+    chips.appendChild(c);
+  });
+  // Build courses
+  renderCourses();
+  renderProjects();
+  renderTasks();
+  // Check if already logged in
+  const saved = localStorage.getItem('currentUser');
+  if (saved) loginAs(saved);
+};
+
+// ===== LOGIN =====
+function doLogin() {
+  const name = document.getElementById('nameInput').value.trim();
+  if (!name) { showNotif('⚠️ اكتب اسمك الأول'); return; }
+  loginAs(name);
+}
+
+function loginAs(name) {
+  currentUser = name;
+  localStorage.setItem('currentUser', name);
+  // Update UI
+  document.getElementById('heroName').textContent = name;
+  document.getElementById('userNameNav').textContent = name;
+  document.getElementById('userAv').textContent = name[0];
+  // Save login time
+  const ud = getUserData(name);
+  ud.lastLogin = new Date().toLocaleString('ar-EG');
+  saveUserData(name, ud);
+  // Show admin btn
+  if (name === 'ممتاز نصار') {
+    document.getElementById('adminBtn').style.display = 'block';
+  }
+  // Switch pages
+  document.getElementById('loginPage').classList.remove('active');
+  document.getElementById('appPage').classList.add('active');
+  showNotif('🎉 أهلاً ' + name + '!');
+}
+
+function doLogout() {
+  currentUser = null;
+  localStorage.removeItem('currentUser');
+  document.getElementById('loginPage').classList.add('active');
+  document.getElementById('appPage').classList.remove('active');
+  document.getElementById('nameInput').value = '';
+  document.getElementById('adminBtn').style.display = 'none';
+}
+
+// ===== NAVIGATION =====
+function showTab(tab, btn) {
+  document.querySelectorAll('.main').forEach(el => el.style.display = 'none');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tab).style.display = 'block';
+  if (btn) btn.classList.add('active');
+}
+
+// ===== COURSES =====
+function renderCourses() {
+  renderGrid('homeCoursesGrid', COURSES.slice(0, 6));
+  renderGrid('allCoursesGrid', COURSES);
+}
+
+function renderGrid(id, courses) {
+  const grid = document.getElementById(id);
+  if (!grid) return;
+  grid.innerHTML = '';
+  courses.forEach(c => {
+    const ud = currentUser ? getUserData(currentUser) : {};
+    const tasksCount = ud.tasks ? Object.keys(ud.tasks).filter(k=>k.startsWith(c.id)).length : 0;
+    const progress = Math.min(Math.round((tasksCount / c.tasks.length) * 100), 100);
+    grid.innerHTML += `
+    <div class="course-card" style="--accent-color:${getCatColor(c.cat)}">
+      <div class="course-cat cat-${c.cat}">${c.emoji} ${getCatName(c.cat)}</div>
+      <h4>${c.name}</h4>
+      <p>${c.desc}</p>
+      <div class="course-meta">
+        <span class="meta-badge">📺 ${c.episodes} حلقة</span>
+        <span class="meta-badge">⏱️ ${c.months}</span>
+        <span class="meta-badge">👤 ${c.suitable}</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${progress}%"></div></div>
+      <small style="color:var(--text3);font-size:11px;">التقدم: ${progress}%</small>
+      <div class="course-actions">
+        <button class="btn-watch" onclick="openCourse('${c.id}')">▶ شاهد الكورس</button>
+        <a href="${c.workUrl}" target="_blank"><button class="btn-work">💼 فرص العمل</button></a>
+      </div>
+    </div>`;
+  });
+}
+
+function getCatColor(cat) {
+  return {web:'#6c63ff',game:'#ff6b6b',ai:'#00d4aa',sec:'#ffd166',mobile:'#4ea8f7'}[cat]||'#6c63ff';
+}
+function getCatName(cat) {
+  return {web:'ويب',game:'قيم',ai:'AI & Python',sec:'أمن سيبراني',mobile:'موبايل'}[cat]||cat;
+}
+
+function filterCourses() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const filtered = COURSES.filter(c => {
+    const matchCat = currentFilter === 'all' || c.cat === currentFilter;
+    const matchSearch = c.name.toLowerCase().includes(q) || c.desc.includes(q);
+    return matchCat && matchSearch;
+  });
+  renderGrid('allCoursesGrid', filtered);
+}
+
+function setFilter(cat, btn) {
+  currentFilter = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  filterCourses();
+}
+
+function openCourse(id) {
+  const c = COURSES.find(x => x.id === id);
+  if (!c) return;
+  document.getElementById('modalTitle').textContent = c.emoji + ' ' + c.name;
+  document.getElementById('modalDesc').textContent = c.desc + ' | ' + c.episodes + ' حلقة | ' + c.suitable;
+  const vid = document.getElementById('modalVideo');
+  if (c.videoId) {
+    vid.src = 'https://www.youtube.com/embed/videoseries?list=' + c.videoId;
+    vid.style.display = 'block';
+  } else {
+    vid.src = '';
+    vid.style.display = 'none';
+  }
+  document.getElementById('modalLearnLink').href = c.learnUrl;
+  document.getElementById('modalWorkLink').href = c.workUrl;
+  // Tasks
+  const tl = document.getElementById('modalTasks');
+  tl.innerHTML = '';
+  c.tasks.forEach((t,i) => {
+    const done = currentUser && getUserData(currentUser).tasks[c.id+'-'+i];
+    tl.innerHTML += `
+    <div class="task-modal-item" style="${done?'border-right:3px solid var(--green)':''}">
+      <h4>${done?'✅ ':'📋 '} تاسك ${i+1}: ${t}</h4>
+      <p>بعد الانتهاء من التاسك، اضغط زرار الكاميرا وصور نفسك</p>
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <button onclick="markTask('${c.id}',${i})" style="padding:6px 14px;background:${done?'var(--bg3)':'var(--green)'};border:none;border-radius:8px;font-size:12px;color:${done?'var(--text3)':'#000'};font-weight:600;">
+          ${done?'✅ تم':'علم كمكتمل'}
+        </button>
+        <button onclick="openCamera('${t}')" class="task-cam">📸 صور التاسك</button>
+      </div>
+    </div>`;
+  });
+  openModal('courseModal');
+  // Save last visited course
+  if (currentUser) {
+    const ud = getUserData(currentUser);
+    ud.course = c.name;
+    saveUserData(currentUser, ud);
+  }
+}
+
+function markTask(courseId, idx) {
+  if (!currentUser) return;
+  const ud = getUserData(currentUser);
+  const key = courseId + '-' + idx;
+  ud.tasks[key] = !ud.tasks[key];
+  saveUserData(currentUser, ud);
+  openCourse(courseId); // refresh modal
+  showNotif(ud.tasks[key] ? '✅ تم تسجيل التاسك!' : '↩️ تم إلغاء التاسك');
+}
+
+// ===== PROJECTS =====
+function renderProjects() {
+  const grid = document.getElementById('projectsGrid');
+  PROJECTS.forEach(p => {
+    grid.innerHTML += `
+    <div class="project-card">
+      <div class="project-icon" style="background:${p.color}22;">${p.icon}</div>
+      <h4>${p.name}</h4>
+      <p>${p.desc}</p>
+      <div class="project-tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+    </div>`;
+  });
+}
+
+// ===== TASKS =====
+function renderTasks() {
+  const list = document.getElementById('tasksList');
+  list.innerHTML = '';
+  TASKS_DATA.forEach((t,i) => {
+    const done = currentUser && getUserData(currentUser).tasks['main-'+i];
+    list.innerHTML += `
+    <div class="task-item">
+      <div class="task-check ${done?'done':''}" onclick="markMainTask(${i})">
+        ${done?'✓':''}
+      </div>
+      <div class="task-info">
+        <h4>${t.title} <span style="color:var(--text3);font-size:12px;">(${t.course} - حلقة ${t.ep})</span></h4>
+        <p>${t.desc}</p>
+      </div>
+      <button class="task-cam" onclick="openCamera('${t.title}')">📸 صور</button>
+    </div>`;
+  });
+}
+
+function markMainTask(i) {
+  if (!currentUser) return;
+  const ud = getUserData(currentUser);
+  ud.tasks['main-'+i] = !ud.tasks['main-'+i];
+  saveUserData(currentUser, ud);
+  renderTasks();
+  showNotif(ud.tasks['main-'+i] ? '✅ تاسك مكتمل!' : '↩️ تم الإلغاء');
+}
+
+// ===== CAMERA =====
+function openCamera(taskName) {
+  if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+    navigator.mediaDevices.getUserMedia({video:true}).then(stream => {
+      showNotif('📸 تم فتح الكاميرا - صور التاسك: ' + taskName);
+      setTimeout(() => stream.getTracks().forEach(t=>t.stop()), 3000);
+    }).catch(() => {
+      showNotif('⚠️ اسمح للموقع بالكاميرا');
+    });
+  } else {
+    showNotif('📸 الكاميرا مش متاحة - صور التاسك يدوياً');
+  }
+}
+
+// ===== CODE EDITOR =====
+function changeLang() {
+  const lang = document.getElementById('langSelect').value;
+  const samples = {
+    html: `<!-- HTML Example -->
+<h1>أهلاً بالعالم!</h1>
+<p style="color:blue">هذا نص بـ HTML</p>`,
+    css: `/* CSS Example */
+body {
+  background: #0d0f14;
+  color: #e8eaf0;
+  font-family: Cairo, sans-serif;
+}`,
+    js: `// JavaScript Example
+let name = "أحمد";
+let age = 20;
+console.log("اسمي " + name);
+console.log("عمري " + age + " سنة");`,
+    python: `# Python Example
+name = "أحمد"
+age = 20
+print(f"اسمي {name}")
+print(f"عمري {age} سنة")`
+  };
+  document.getElementById('codeInput').value = samples[lang];
+  document.getElementById('outputArea').innerHTML = '';
+  updateLines();
+}
+
+function runCode() {
+  const lang = document.getElementById('langSelect').value;
+  const code = document.getElementById('codeInput').value;
+  const out = document.getElementById('outputArea');
+  if (lang === 'html') {
+    out.innerHTML = '<iframe style="width:100%;min-height:150px;border:none;background:#fff;border-radius:8px;" srcdoc="' + code.replace(/"/g,'&quot;') + '"></iframe>';
+  } else if (lang === 'js') {
+    let logs = [];
+    const old = console.log;
+    console.log = (...a) => logs.push(a.join(' '));
+    try { eval(code); } catch(e){ logs.push('❌ خطأ: ' + e.message); }
+    console.log = old;
+    out.innerHTML = '<pre style="direction:ltr;color:var(--green)">' + (logs.join('\n') || '✅ تم التشغيل') + '</pre>';
+  } else if (lang === 'python') {
+    out.innerHTML = '<span style="color:var(--yellow)">💡 Python يحتاج بيئة تشغيل خاصة. للتشغيل الحقيقي استخدم replit.com أو Google Colab</span>';
+  } else {
+    out.innerHTML = '<iframe style="width:100%;min-height:150px;border:none;background:#fff;border-radius:8px;" srcdoc="<style>' + code + '</style><div style=\'padding:20px\'>شاهد التأثير هنا</div>"></iframe>';
+  }
+}
+
+function clearCode() {
+  document.getElementById('codeInput').value = '';
+  document.getElementById('outputArea').innerHTML = '';
+  updateLines();
+}
+
+function updateLines() {
+  const lines = document.getElementById('codeInput').value.split('\n').length;
+  document.getElementById('lineNums').innerHTML = Array.from({length:lines},(_,i)=>i+1).join('<br>');
+}
+
+function handleTab(e) {
+  if (e.key === 'Tab') {
+    e.preventDefault();
+    const t = e.target;
+    const s = t.selectionStart;
+    t.value = t.value.substring(0,s) + '  ' + t.value.substring(t.selectionEnd);
+    t.selectionStart = t.selectionEnd = s + 2;
+    updateLines();
+  }
+}
+
+// ===== ADMIN =====
+function openAdmin() {
+  const d = getStorage();
+  const names = Object.keys(d);
+  // Stats
+  const statsEl = document.getElementById('adminStats');
+  const totalTasks = names.reduce((sum,n)=>sum+Object.values(d[n].tasks||{}).filter(Boolean).length,0);
+  statsEl.innerHTML = `
+    <div class="admin-stat"><div class="as-num" style="color:var(--accent)">${names.length}</div><div class="as-lbl">طلاب مسجلون</div></div>
+    <div class="admin-stat"><div class="as-num" style="color:var(--green)">${totalTasks}</div><div class="as-lbl">تاسك مكتمل</div></div>
+    <div class="admin-stat"><div class="as-num" style="color:var(--yellow)">${STUDENTS.length}</div><div class="as-lbl">إجمالي الطلاب</div></div>
+  `;
+  // Rows
+  const rows = document.getElementById('adminRows');
+  rows.innerHTML = '';
+  STUDENTS.forEach(s => {
+    const ud = d[s] || {};
+    const tasks = Object.values(ud.tasks||{}).filter(Boolean).length;
+    const active = !!d[s];
+    rows.innerHTML += `
+    <div class="table-row">
+      <span>${s}</span>
+      <span style="color:var(--text3)">${ud.lastLogin||'لم يدخل بعد'}</span>
+      <span style="color:var(--accent)">${ud.course||'-'}</span>
+      <span>${tasks} تاسك</span>
+      <span><span class="status-dot ${active?'status-on':'status-off'}"></span>${active?'دخل':'لم يدخل'}</span>
+    </div>`;
+  });
+  openModal('adminModal');
+}
+
+// ===== THEME =====
+function toggleTheme() {
+  isDark = !isDark;
+  document.body.classList.toggle('light', !isDark);
+  document.getElementById('themeBtn').textContent = isDark ? '🌙' : '☀️';
+}
+
+// ===== MODAL =====
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  const v = document.getElementById('modalVideo');
+  if (v) v.src = '';
+}
+
+// ===== PDF GUIDE =====
+function downloadGuide() {
+  const content = `
+أكاديمية كود - دليل الموقع
+===========================
+
+مرحباً بك في أكاديمية كود!
+
+كيف تستخدم الموقع:
+1. سجل باسمك
+2. اختار الكورس المناسب لمستواك
+3. شاهد الفيديوهات على يوتيوب
+4. بعد كل حلقة اعمل التاسك
+5. صور نفسك وانت بتعمل التاسك
+
+خطة الدراسة للمبتدئين (4-5 شهور):
+- شهر 1: HTML + CSS
+- شهر 2: JavaScript
+- شهر 3: React أو Python
+- شهر 4-5: مشروع متكامل
+
+كورسات الموقع:
+- HTML: PLDoPjvoNmBAw_t_XWUFbBX-c9MafPk9ji
+- CSS: PLDoPjvoNmBAyEyQaHOHO1HJtmSgGt07VC
+- JavaScript: PLDoPjvoNmBAx3siU1b04xY24ZlstofO9M
+- Python: PLuXY3ddo_8nzrO74UeZQVZOb5-wIS6krJ
+
+تواصل مع المدرب: 01129642788 (واتساب)
+  `;
+  const blob = new Blob([content], {type:'text/plain;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'دليل-أكاديمية-كود.txt';
+  a.click();
+  showNotif('📄 تم تحميل الدليل!');
+}
+
+// ===== NOTIFICATION =====
+function showNotif(msg) {
+  const n = document.getElementById('notif');
+  n.textContent = msg;
+  n.classList.add('show');
+  setTimeout(() => n.classList.remove('show'), 3000);
+}
+
+// ENTER key on login
+document.getElementById('nameInput').addEventListener('keypress', e => {
+  if (e.key === 'Enter') doLogin();
+});
+
+// init line numbers
+updateLines();
+</script>
+</body>
+</html>
